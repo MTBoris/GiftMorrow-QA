@@ -1,0 +1,17 @@
+{
+  "name": "giftmorrow-qa",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test tests/homepage.spec.js --reporter=list,html",
+    "test:checkout": "playwright test tests/checkout.spec.js --reporter=list,html",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

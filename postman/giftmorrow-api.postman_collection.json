@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "GiftMorrow API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Geocode - Miami Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "const city = data.results?.[0];",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Search returns results\", function () {",
+              "    pm.expect(data.results).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Correct city\", function () {",
+              "    pm.expect(city.city).to.eql(\"Miami\");",
+              "});",
+              "",
+              "pm.test(\"Correct country\", function () {",
+              "    pm.expect(city.country_code).to.eql(\"US\");",
+              "});",
+              "",
+              "pm.test(\"Correct geographic coordinates\", function () {",
+              "    pm.expect(city.lat).to.be.closeTo(25.77, 0.1);",
+              "    pm.expect(city.lon).to.be.closeTo(-80.19, 0.1);",
+              "});",
+              "",
+              "pm.test(\"Correct timezone\", function () {",
+              "    pm.expect(city.timezone).to.eql(\"America/New_York\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://giftmorrow.com/api/geocode?q=Miami%20FL",
+          "protocol": "https",
+          "host": [
+            "giftmorrow",
+            "com"
+          ],
+          "path": [
+            "api",
+            "geocode"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Miami%20FL"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
