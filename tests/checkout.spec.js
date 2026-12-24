@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('GiftMorrow - Checkout validation', async ({ page }) => {
+  test.skip(process.env.ALLOW_LIVE_CHECKOUT !== '1', 'Live checkout requires explicit authorization');
   test.setTimeout(120000);
 
   await page.goto('https://giftmorrow.com/');
